@@ -1,0 +1,69 @@
+\section{Results}
+For monic $P$ with roots $\alpha_i$ counted with multiplicity let
+$m(P)=\log M(P)=\sum_i\log\max(1,|\alpha_i|)$. Logarithms without a base are
+natural. The span of a nonzero polynomial over any ring is the difference
+of its extreme exponents with nonzero coefficients.
+\begin{theorem}\label{th:nine}
+Let $P\in\Z[X]$ be monic irreducible of degree $d\ge1$, with $m(P)>0$.
+Let $A\ge1$ be real and $q\ge2$ integral. Suppose that in $(\Z/q\Z)[X]$
+the reduction of $P$ divides a nonzero polynomial with at most nine
+nonzero coefficients and span at most $Ad$. Then
+\[
+                        A\,m(P)>10^{-12}.
+\]
+\end{theorem}
+The same bound holds for a monic $P$ of positive degree with no zero
+or root-of-unity roots, even with repeated factors. Indeed, apply the theorem to each
+irreducible factor of degree $d_i$ with $A_i=Ad/d_i$ and sum with
+multiplicity. Kronecker's theorem ensures positivity for each factor.
+No squarefreeness or unit leading coefficient is imposed on the test.
+
+\begin{theorem}\label{th:general}
+Let $P\in\Z[X]$ be monic of degree $d\ge1$ with no zero or
+root-of-unity roots. Let $p$ be prime, $s\ge2$ integral and
+$0<\delta\le1$. Suppose $F\in\F_p[X]$ has at most $s$ terms,
+$F(0)\ne0$, degree $D>0$ and $\deg\gcd(\bar P,F)\ge\delta d$.
+Define
+\[
+ z=\lceil\log_2(8s/\delta)\rceil,\qquad
+ L=\lceil 3sz/\delta\rceil,\qquad
+ T=\lceil 2s(L+1)/\delta\rceil,\qquad K_0=\binom{T+s-1}{s-1}.
+\]
+Then, counting common factors with multiplicities,
+\[
+                         \frac{D}{d}\,m(P)>\frac1{8TK_0}.
+\]
+\end{theorem}
+For fixed $\delta$ the logarithm of $8TK_0$ is
+$s\log s+s\log\log s+O_\delta(s)$ as $s\to\infty$, by the product
+formula for the binomial coefficient and Stirling's formula.
+
+\subsection{Comparison and proof strategy}
+Chen \cite[Theorem 3(2)]{Chen} already proves a uniform gap under the
+hypotheses of Theorem~\ref{th:general}. Equations (6.1)--(6.2) there
+give a lower bound on $(D/d)m(P)$. At fixed $\delta$ the logarithm
+of its denominator is $4s\log s+2s\log\log s+O_\delta(s)$.
+Counting compositions in place of the crude power bound there
+already reduces the leading coefficient from four to two.
+We reduce that coefficient to one by estimating the loss in
+valuation when the columns are dependent. At $s=9$, $\delta=1$, Chen's printed
+constant is $1/(2048\cdot46692\cdot46693^{18})$.
+Section~\ref{sec:benchmark} gives a much stronger direct comparison with
+the same proof after changing parameters. No optimality is asserted.
+
+The problem differs from bounding the measure of a sparse polynomial
+itself \cite{DS} or imposing prescribed coefficient classes
+\cite{BDM,DM,JT}. In Silverman's geometric-sum setting
+\cite[Theorem 0.2]{Silverman} the direction of divisibility is reversed.
+Applying Samuels \cite[Corollary 5.2]{Samuels} with a direct nine-term
+binary lift cannot give a positive $\log 2-\log\|F\|_\infty$, since
+Parseval gives $\|F\|_\infty\ge3$. The companion preprint \cite{Companion}
+gives $10^{-12}$ through seven terms and $10^{-20}$ through eight.
+We use its sign and norm strategy and give the details needed here.
+
+We first adapt Chen's triangular column operation, relative norm and
+folded-root estimate. For nine terms, we then distinguish positive
+contributions to a Fourier constant term. A small space of relations
+limits these contributions. A large space, unless already excluded
+by lattice counts, reduces the dimension and volume of a polytope
+whose integer heights supply new columns.

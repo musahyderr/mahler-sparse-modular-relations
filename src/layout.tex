@@ -1,0 +1,21 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{12304B}
+\definecolor{pine}{HTML}{00675B}
+\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}MAHLER MEASURE\quad /\quad \volume}
+\fancyhead[R]{\small\sffamily\color{pine}MUSA HYDER}
+\fancyfoot[L]{\small\sffamily\color{ink}Sparse modular relations}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\heading}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\emergencystretch=3em
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi

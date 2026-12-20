@@ -1,0 +1,7 @@
+/rebuild/
+/actual.txt
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.log

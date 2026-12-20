@@ -1,0 +1,11 @@
+{
+ "title": "Mahler measure bounds from sparse modular relations",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "creators": [{"name":"Hyder, Musa","affiliation":"Independent Researcher, Hyderabad, India","orcid":"0009-0005-4038-0305"}],
+ "description": "Let P be a monic irreducible integer polynomial of degree d with M(P) > 1. If P divides a nonzero polynomial of at most nine terms and span at most Ad modulo an integer q ≥ 2, with A ≥ 1, we obtain A log M(P) > 10⁻¹². For sparse tests over prime fields sharing a positive fraction of the degree, we refine the explicit dependence on sparsity by retaining a maximal minor when evaluation columns are dependent. The technical appendix and exact arithmetic verifier document the finite inequalities. The unrestricted Lehmer conjecture remains open. The author used AI assistance for research, drafting and internal checks.",
+ "keywords": ["Mahler measure","Lehmer conjecture","sparse polynomials","modular divisibility","Diophantine approximation"],
+ "license": "cc-by-4.0",
+ "notes": "Correspondence may be sent to musahyder7@gmail.com. The paper and supporting documentation use CC BY 4.0. Python and shell scripts use the MIT license. See LICENSE.",
+ "related_identifiers": [{"identifier":"10.5281/zenodo.25365997","scheme":"doi","relation":"references"}]
+}

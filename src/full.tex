@@ -1,0 +1,144 @@
+\section{Norm inequalities for full divisibility}
+We now prove Theorem~\ref{th:nine}. Suppose
+$x=A\eta\le10^{-12}$, $\eta=m(P)>0$. The constant term is a unit,
+since otherwise $P=X$ or $\eta\ge\log2$. Also $P$ is reciprocal by
+Smyth's nonreciprocal bound \cite{Smyth}.
+
+Choose integral representatives zero off the residue support.
+Divide the representatives and $q$ by their joint gcd. Monic
+division by $P$ has an integral linear remainder map, so the same
+divisibility holds at the smaller modulus, which exceeds one.
+For each prime $p$ dividing it at least one coefficient survives.
+Reduce modulo such a $p$ and shift the minimum exponent to zero.
+This is allowed because $X$ is a unit modulo $(P,p)$. The resulting
+test has $2\le s\le9$ terms at
+$0=a_1<a_2<\cdots<a_s=D\le Ad$, since a nonzero constant
+cannot be divisible by $\bar P$. Write the conjugates as
+$\alpha_i=\rho_i z_i$ with $|z_i|=1$. Averages over $i$ are denoted by
+$\mathbb E_i$. By \eqref{eq:fold} and \eqref{eq:vout}, for
+$1\le |h|\le40D$,
+\begin{equation}\label{eq:angle}
+ |\mathbb E_i z_i^h|
+ \le80x+\sqrt{80x+\eta/2}<9\cdot10^{-6}=:\epsilon .
+\end{equation}
+Indeed the phase differs from the folded value by at most
+$|h\log\rho_i|$ in absolute value and $\mathbb E_i|\log\rho_i|=2\eta/d$.
+
+A nonzero rational Laurent polynomial of span $\le2D$ and at most
+73 terms cannot vanish at $\alpha_1$. Otherwise normalize its coefficient
+absolute sum to one and shift to nonnegative exponents. Its mean square
+at the $z_i$ is at least $1/73-\epsilon$ by \eqref{eq:angle}.
+At each root of modulus at most one, comparing with its zero gives
+modulus at the phase at most $\min(1,2D|\log\rho_i|)$. For an exterior
+root use the reversed polynomial at the inverse root, which gives
+the same modulus on the circle. The mean square is thus at most $4x$,
+a contradiction.
+
+Take a scalar multiple of the test by a nonzero residue, lift its
+coefficients to integers of modulus at most $p/2$, and divide by $p$.
+Denote the resulting polynomial by $B$ and set $U=B(X)B(X^{-1})$.
+By lifting the modular quotient and using reciprocity, $U(\alpha_i)$
+is integral over $\Z$. Both $U$ and $U-1$ have nonzero extreme
+coefficients, span $2D$ and at most $s(s-1)+1$ terms.
+Their values have nonzero integral norms.
+For $y_i=D|\log\rho_i|$ the coefficient absolute sum of $U$
+is at most $81/4$, so $|U(\alpha_i)-U(z_i)|\le(81/4)y_i e^{y_i}$.
+For $c=0,1$ and $\lambda>0$ this implies
+\begin{equation}\label{eq:radial}
+ \mathbb E_i\log\max(|U(z_i)-c|,\lambda)
+ \ge -2x(1+81/(4\lambda)).
+\end{equation}
+Use $1+a y e^y\le e^y(1+ay)$ and $\mathbb E_i y_i\le2x$.
+
+\subsection{Odd primes}
+The mean of $\ct U$ over nonzero scalars is
+$s(p+1)/(12p)\le1$ by summing centered squares. Choose a scalar
+attaining at most this mean. For $t\ge0$, put $b(t)=\max(t,1/100)$.
+Then
+\[
+          t-\log b(t)-\tfrac1{10}\log b(|t-1|)>1.05.
+\]
+For $t\le1/2$ use $t-\log b(t)\ge 1/2+\log2$.
+On $[1/2,3/2]$ use $t-\log t\ge1$ and $b(|t-1|)\le1/2$.
+On $[3/2,2]$ the first two terms give at least $3/2-\log(3/2)$.
+Above two use the increasing lower bound $t-1.1\log t$.
+Averaging at $t=U(z_i)$ and applying \eqref{eq:radial} with $\lambda=1/100$
+gives a contradiction since
+$1+(81/4)\epsilon+2.2\cdot2026x<1.05$.
+
+\subsection{Binary frequencies and a lattice of relations}
+For $p=2$ the signs in $B=\frac12\sum_i\varepsilon_i X^{a_i}$
+are independent. The accompanying certificate gives a degree-40 $Q$ with
+\[
+       Q(u)>\log\max(|81u/4-1|,1/200)\quad(0\le u\le1).
+\]
+On the $s$-torus define
+\[
+ W(Z)=\mathbb E_\varepsilon Q\left(\left|\sum_i\varepsilon_i Z_i\right|^2/81\right)
+     =\sum_h c(h)Z^{2h}.
+\]
+Only balanced $h$ ($\sum h_i=0$) with $\|h\|_1\le40$ occur by sign
+averaging. The finite calculation gives $\sum_h|c(h)|<127$.
+Put $W_a(X)=W(X^{a_1},\ldots,X^{a_s})$ on the circle. Each
+frequency is at most $40D$ in absolute value by balance. By
+\eqref{eq:radial} at $c=1$ and \eqref{eq:angle},
+\begin{equation}\label{eq:ct}
+                  \ct W_a\ge-8102x-127\epsilon>-0.0012 .
+\end{equation}
+
+For a primitive balanced $h\ne0$ put $g(h)=\sum_{k\ge1}c(kh)$.
+Both orientations count. A ray resonates if $h\cdot a=0$.
+Use the saturated lattice
+\[
+ \Lambda=\Z^s\cap\operatorname{span}_{\Q}
+       \{h:\ h\text{ primitive balanced and resonant},\ g(h)>0\},
+ \quad r=\rank\Lambda.
+\]
+Put $m=s-1-r\ge1$ since the constant and exponent vectors are independent annihilators. The function $m(P)$ retains its meaning.
+This choice of rank is important. It uses only positive grouped
+frequencies, whereas a rank defined by all short relations could be
+larger. Write $S^+$ for the sum of positive grouped costs in $\Lambda$.
+Negative resonant terms can only decrease the constant term, so
+$\ct W_a\le c(0)+S^+$. The profile $(1,1,0,\ldots,0)$ is impossible
+by distinctness. Every remaining positive ray satisfies
+$\|h\|_1\le38$, since degree 40 has negative leading coefficient.
+For nine terms the certificate also gives $\|h\|_2^2\le176$.
+
+\begin{lemma}\label{lem:screen}
+Let $M$ denote the largest absolute maximal minor of an integral basis
+matrix for $\Lambda$ when $r>0$. The following cases contradict
+\eqref{eq:ct}.
+\begin{enumerate}
+\item $2\le s\le9$ and $r$ at most, respectively,
+$0,1,2,2,2,3,3,3$.
+\item $r=4$ with either $s=8$, $M>2$, or $s=9$, $M>6$.
+\item $s=9$, $r=5$ and $D_5\ge9\cdot50000^2/224$, or
+$s=9$, $r=6$ and $D_6\ge4000000^2/84$, where $D_r$ is the
+squared covolume of $\Lambda$ in its Euclidean span in $\mathbb R^s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The technical appendix gives the coefficient formula, bounds and
+integer checks. We explain the reductions here. For the first case
+project injectively onto the stated number of coordinates, adding
+coordinates if needed. For each signed projected vector take the
+largest positive cost of any extending absolute profile, or zero.
+At most one lattice vector projects to it. The total including
+$c(0)$ is below $-0.004977$ throughout.
+
+At rank four use a projection of index $M$. Given a prefix, the
+next coordinate lies in a residue class of a step fixed by the
+lattice. The four steps multiply to $M$. Maximizing over classes
+in reverse coordinate order on selected steps bounds the total
+even if all other coordinates are left free. The eight-term cost
+is below $0.131286$ against $c(0)<-0.145237$. The nine-term cost is
+below $0.040248$ against $c(0)<-0.042374$.
+
+For the last case take successive shortest projected vectors as
+a basis. Bound the first two dimensions by injective projection
+and each further layer by counting possible coefficients in balls
+of squared radii through 176. The determinant hypotheses give the
+needed lower bounds on each prefix determinant. The resulting
+costs are below $0.037258$ and $0.025475$, respectively, again
+against $c(0)<-0.042374$. All these comparisons are strict.
+\end{proof}

@@ -1,0 +1,168 @@
+\section{Divisibility in the presence of dependent columns}
+\label{sec:minor}
+We give the common ingredients of both arguments. For a nonzero algebraic
+integer $\alpha$, write $\hh(\alpha)$ for $m$ of its minimal polynomial
+divided by its degree. We use $\hh(\alpha^n)=n\hh(\alpha)$ for $n>0$.
+
+\subsection{A valuation estimate}
+Multiply the test by a prime-field scalar and take a monic integral lift
+on its support, still called $F$. Fix a place of a splitting field of $P$
+above $p$ with valuation $v(p)=1$, $v(0)=+\infty$. For the roots of $P$
+put $\tau_i=\min(1,v(F(\alpha_i)))$. Then
+\begin{equation}\label{eq:tau}
+                 \sum_i\tau_i\ge\deg\gcd(\bar P,\bar F).
+\end{equation}
+Here is Chen's argument \cite[Lemma 6.1]{Chen}.
+Multiplication by $F$ on $\Z[X]/(P)$ has rank $b=d-\deg\gcd$
+after reduction, since its kernel consists of multiples of
+$\bar P/\gcd(\bar P,\bar F)$. Invertible row operations over $\Z_p$
+make $d-b$ rows divisible by $p$, so the $j$-minors, also before the
+operations, are divisible by $p^{(j-b)_+}$.
+The eigenvalues of the $j$th exterior power are all products of $j$
+of the $F(\alpha_i)$ with distinct indices, by triangularization.
+After division by that power of $p$ they remain integral at $v$.
+Take $j$ to be the number of valuations below one. The corresponding
+product has valuation at least $(j-b)_+$, and the other $d-j$ indices
+contribute one each to the capped sum. This includes $j=0$.
+
+Let $E_t\subset[0,tD]\cap\Z$ be nonempty finite sets for $0\le t\le T$,
+with $E_0=\{0\}$, $\operatorname{supp}F\subset E_1$ and
+$E_i+E_j\subset E_{i+j}$ for $i+j\le T$. Write $E=E_T$, $K=|E|$.
+For $1\le L\le T$ put
+\[
+ j_e=\max\{j\le L:e\in jD+E_{T-j},\ j\ge0\},
+ \qquad J=K^{-1}\sum_{e\in E}j_e=\sum_{j=1}^L|E_{T-j}|/K .
+\]
+The last identity uses nesting. As in \cite[\S6.2]{Chen}, since $D\in E_1$,
+$X^e\mapsto X^{e-j_eD}F^{j_e}$ has all exponents in $E$ and is
+unitriangular over $\Z$ in increasing order.
+
+Fix an irreducible factor with root $\alpha$ and let $\bar\tau$ be
+the mean over its conjugates. Write $R$ for the complex rank of the
+matrix of columns $(\alpha_i^e)_i$, $e\in E$, on these conjugates.
+For any $R$ selected rows $I$, every transformed $R$-minor has valuation
+at least
+\[
+                 L\sum_{i\in I}\tau_i-K(L-J).
+\]
+Indeed each permutation pays at most $L-j_e$ in deficit for its
+column, and all deficits are nonnegative. Cauchy--Binet applied to
+the integral inverse of the full column change transfers the bound
+to every original minor on those rows. This step permits dependent
+columns. Take one nonzero $R$-minor. Each Galois translate satisfies
+the bound at the fixed place on its translated rows. The product of
+these translates is a nonzero rational integer. Its log absolute value
+is at least its valuation times $\log p$. At infinity Hadamard bounds
+the row lengths by $\sqrt K\max(1,|\alpha_i|)^{TD}$.
+Averaging both bounds over the Galois group sends each selected row
+uniformly over the conjugates. After division by $R\log p$ this gives
+\begin{equation}\label{eq:minor}
+ L\bar\tau\le \tfrac12\log_p K+\frac{K}{R}(L-J)+\frac{TD\hh(\alpha)}{\log p}.
+\end{equation}
+
+\subsection{Folded roots and a rank estimate}
+Assume the root $\alpha$ is a nontorsion algebraic unit. Let
+$\beta=\alpha^h$, $h\ge1$, have $n$ distinct conjugates $b_i$.
+The relative norm $\gamma$ of $\alpha$ down to $\Q(\beta)$ satisfies
+$\gamma^h=\beta^{[\Q(\alpha):\Q]/n}$. Thus $\gamma$ is a nontorsion
+unit of degree at most $n$ and height $[\Q(\alpha):\Q]\hh(\alpha)/n$.
+Since its degree exceeds one, Voutier \cite[Corollary 2]{Voutier} gives
+\begin{equation}\label{eq:vout}
+                   \eta:=m(P)\ge n\hh(\gamma)>2/\log^3(3n).
+\end{equation}
+In particular, for $\eta\le1/80000$ one has $n>10^8$ and
+$(\log n+1/2)/(n-1)<\eta/2$.
+For $\eta\le10^{-12}$ one has $n>10^{30}$ and
+$(\log n+1/2)/(n-1)<10^{-18}\eta$.
+These follow at the endpoints from \eqref{eq:vout} since
+$(\log n+1/2)\log^3(3n)/(n-1)$ decreases thereafter by logarithmic
+differentiation.
+
+Put $w(b)=b/\max(1,|b|)^2$, $U_k=n^{-1}\sum_i w(b_i)^k$ and
+$v_0=1-1/n$. We retain the full series in \cite[Lemma 5.1]{Chen}:
+\begin{equation}\label{eq:fold}
+ \sum_{k\ge1}\frac{v_0^k}{k}|U_k|^2
+ \le\frac{\log n+1/2}{n}+2\frac{n-1}{n}\hh(\beta).
+\end{equation}
+Indeed $|b_i-b_j|/(\max(1,|b_i|)\max(1,|b_j|))\le
+|1-w(b_i)\overline{w(b_j)}|$ by squaring on the same side of the
+unit circle, with equality on opposite sides.
+Use $|1-v_0z|^2\ge v_0|1-z|^2$ for $|z|\le1$ and the nonzero
+integral discriminant off the diagonal. On the diagonal use
+$1-v_0|w(b_i)|^2\ge1/n$. Expanding the absolutely convergent
+logarithm series gives the left side as
+$-n^{-2}\sum_{i,j}\log|1-v_0w(b_i)\overline{w(b_j)}|$,
+bounded as claimed since $-\log v_0\le1/(n-1)$.
+Each $b_i$ occurs equally often among the powers of the conjugates.
+
+Following \cite[Lemma 5.2]{Chen}, put $b=TD\hh(\alpha)$ for this factor.
+Divide each evaluation row by
+$\max(1,|\alpha_i|)^{TD}$ and let $G$ be the column Gram matrix divided
+by the number of rows. Its rank is $R$. For $e\le f$ the radial factor
+of the summand at $(e,f)$ is $\exp(-c_i|\log|\alpha_i||)$, where
+$c_i=e+f$ inside and $c_i=2TD-e-f$ outside the unit circle.
+The mean deficit from one is at most $2b$, since the positive and
+negative parts of $\log|\alpha_i|$ both have mean $\hh(\alpha)$.
+For $f>e$ we have $c_i\ge f-e$, so the entry differs from $U_1$
+for $\beta=\alpha^{f-e}$ by at most $2b$ as well.
+For $b\le0.01$, $\eta\le1/80000$, \eqref{eq:fold} therefore yields
+\[
+ |G_{ef}|\le\sqrt{2b+\eta/2}+2b\quad(e<f),\qquad
+ 1-2b\le G_{ee}\le1 .
+\]
+With $\mu=\operatorname{tr}(G)/K$, Cauchy--Schwarz on the nonzero
+eigenvalues shows
+\begin{equation}\label{eq:rank}
+ \frac K R-1\le \frac{\|G-\mu I\|_F^2}{K\mu^2}
+ \le\frac{\|G-I\|_F^2}{K\mu^2}\le K(4b+\eta).
+\end{equation}
+Indeed $\mu\ge0.98$ and $(u+v)^2\le1.5u^2+3v^2$ gives the last bound.
+
+\subsection{Proof of Theorem~\ref{th:general}}
+Let $S=\operatorname{supp}F$, $E_t=tS$, and suppose
+$x=D\eta/d\le1/(8TK_0)$. Since $D\ge\delta d$ and $\delta T\ge100$,
+we have $\eta\le1/(8\delta TK_0)<1/80000$ and all roots are units.
+Here $K\le K_0$ by counting weak compositions.
+For each element of $tS$ choose its lexicographically least
+multiplicity vector. Deleting an occurrence of a label leaves a
+least representative, by adding it back. Weight each deletion by
+that label's multiplicity. Each source sends weight $t$ and each
+predecessor receives at most $t+s-1$. Thus, as in \cite[Lemma 2.1]{Chen},
+\[
+ \frac{|(T-j)S|}{K}\ge
+ \prod_{i=1}^{s-1}\left(1-\frac{j}{T+i}\right)
+ \ge1-\frac{(s-1)j}{T+1},\qquad
+ \frac{L-J}{L}<\frac{\delta}{4}.
+\]
+We also have $(\log_2 K_0)/(2L)\le\delta/2$.
+In detail, $z\ge4$, $L+1\le3sz/\delta+2$,
+$T\le8s^2 z/\delta^2$ and
+\[
+ K_0^{1/(s-1)}\le\frac{\mathrm e(T+s-1)}{s-1}
+ \le54sz/\delta^2\le(8s/\delta)^3 ,
+\]
+where $z\le 8s/\delta$ suffices for the last inequality.
+
+For each factor, \eqref{eq:minor} and \eqref{eq:rank} imply
+\[
+              \bar\tau\le3\delta/4+\delta K_0(b+\eta/4)+2b/L .
+\]
+For $b>0.01$ the same inequality holds since $\delta K_0\ge100$
+and $\bar\tau\le1$. Average over factors, weighted by degree with
+repetitions. The mean of $b$ is $Tx$, and \eqref{eq:tau} gives
+\[
+ \delta\le3\delta/4+\delta/8+1/(32T)+1/(4LK_0)<\delta.
+\]
+This proves the theorem. \hfill$\square$
+
+\subsection{A benchmark for nine terms}\label{sec:benchmark}
+For full divisibility over a prime field with at most nine terms and irreducible $P$, write $x=Dm(P)/d$ and take
+$T=L=210$ in this sumset construction, with $\bar\tau=1$. The binomial ratios give
+$J\ge T/9$ and $K\le B=\binom{218}8$. If $R=K$, \eqref{eq:minor}
+gives $Tx\ge(T/9)\log 2-\tfrac12\log B$. Otherwise
+\cite[Lemma 5.2]{Chen} gives $Tx>1/(1024B^2)$. Together they yield
+$x>1/(1024\cdot210B^2)$, about $3.77\cdot10^{-34}$, already much
+larger than the printed specialization. In fact $2^{420}/B^9>26/25$,
+so the full-rank lower bound on $Tx$ exceeds $1/(18\cdot26)$ by
+$\log(1+t)\ge t/(1+t)$ for $t\ge0$. We make no claim that this
+choice of parameters is optimal.

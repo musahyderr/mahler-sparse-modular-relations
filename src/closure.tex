@@ -1,0 +1,98 @@
+\section{A determinant using signs and Frobenius powers}
+Use one row of the following table according to the dimension in
+Lemma~\ref{lem:vol}. Here $K_* = V_{\max}\binom{T+m}m$ and
+$K_*<2^{2H}$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $V_{\max}$ & $T$ & $L$ & $K_*$ & $H$\\ \midrule
+1&100000000&80&40&8100000000&16.5\\
+2&4000000&85&42&14964000000&17\\
+3&50000&94&43&7372000000&16.5\\
+4&420&119&49&3813024600&16\\ \bottomrule
+\end{tabular}
+\end{center}
+By \eqref{eq:poly} the mean filtration level satisfies
+\[
+ J\ge J_*=\frac{\binom{T}{m+1}-\binom{T-L}{m+1}}{\binom{T}{m}}.
+\]
+Use $f(X)=\sum_i X^{a'_i}$ and evaluate the columns $X^e$, $e\in E_T$,
+on the rows
+\[
+              \xi=\pm\alpha_i^{g_0 2^j},\qquad 0\le j\le9 .
+\]
+Since $f(\alpha_i^{g_0})\in 2\Z[\alpha_i]$, reduction modulo two,
+including both signs, gives $f(\xi)\equiv0$ by Frobenius.
+Let $R$ be the rank of this matrix. Every transformed $R$-minor
+has valuation at least $KJ-L(K-R)$ by the same triangular change,
+now with $f$ and $D'$. Each chosen row at infinity costs at most
+$\frac12\log K+512Tx$ in average logarithm, since $g_0D'=D$.
+Applying the nonzero minor argument with $p=2$ gives
+\begin{equation}\label{eq:master}
+             J_*-(L-J_*)(K/R-1)\le H+1024Tx .
+\end{equation}
+
+Divide each row by $\max(1,|\xi|)^{TD'}$ and form the Gram matrix
+averaged uniformly over conjugates and signs and with weights
+$2^{-j}/W_0$ over levels, $W_0=\sum_{j=0}^9 2^{-j}=1023/512$.
+The weights are positive, so rank remains $R$. Entries between
+opposite parities vanish. Each diagonal entry is at least
+$1-20Tx/W_0>1-10^{-8}$ by the radial deficit estimate preceding
+\eqref{eq:rank} at each level.
+
+For $e<f$ of equal parity take $\beta=\alpha_1^{g_0(f-e)}$ and
+$B=g_0(f-e)/(Ad)\le T$. Thus $\hh(\beta)=Bx$.
+The mean at level $j$ differs from $U_{2^j}$ in \eqref{eq:fold}
+by at most $2T2^jx$ by the same radial comparison.
+Since $n>10^{30}$, $v_0^{512}\ge1-10^{-26}$. Retaining the ten
+powers of two in \eqref{eq:fold} and using weighted Cauchy--Schwarz gives
+\[
+ \left|W_0^{-1}\sum_{j=0}^9 2^{-j} U_{2^j}\right|^2
+ \le\frac{(2B+10^{-18})x}{(1-10^{-26})W_0}
+ \le (2B/W_0+10^{-9})x .
+\]
+Normalize the diagonal to one by congruence, writing $G$ for the result.
+For equal parities and $e<f$,
+\[
+ |G_{ef}|^2\le x\left(\frac{\sqrt{2B/W_0+10^{-9}}+20T\sqrt x/W_0}
+                              {1-10^{-8}}\right)^2
+              \le(2B/W_0+0.04)x .
+\]
+Indeed $2T/W_0<120$ and $20T\sqrt x/W_0<0.0012$.
+
+For $k$ points in $[0,TD']$ their ordered absolute differences sum
+to at most $k^2TD'/2$, by integrating $2u(k-u)$ across cuts with $u$
+points to the left. Applying this separately to the parity classes,
+then \eqref{eq:par} and the trace inequality, yields
+\[
+ \frac K R-1\le \frac{\sum_{e\ne f}|G_{ef}|^2}{K}
+ \le Kx\left(0.04+\frac{T(1+m^2/T^2)}{2W_0}\right)
+ <0.26 K_*Tx .
+\]
+For all four rows,
+\[
+ J_*-(L-J_*)\,0.26K_*T\,10^{-12}-H-10^{-6}>0.39 .
+\]
+The four lower margins rounded down to three decimals are
+$11.523,1.326,0.401,2.228$. Since $1024Tx<10^{-6}$ this contradicts
+\eqref{eq:master} and finishes the proof of Theorem~\ref{th:nine}.
+\hfill$\square$
+
+\paragraph{A bound without the finite certificate.}
+One can get $x>10^{-18}$ without Lemmas~\ref{lem:screen}
+and~\ref{lem:vol}. Keep the odd-prime proof. For $p=2$, suppose
+$x\le10^{-18}$ and use $E_t=t\{a'_1,\ldots,a'_s\}$,
+$T=236$, $L=84$. By the deletion estimate in Section~\ref{sec:minor},
+\[
+ K\le B_*=\binom{244}{8}<2^{48},\qquad
+ J\ge\frac{\binom{244}{9}-\binom{160}{9}}{B_*}>25.67 .
+\]
+Also $|E_{T-1}|/K\ge T/(T+8)\ge1-8/T$, so the zero and odd
+translations give \eqref{eq:par} with $8$ replacing $m$.
+Use the same rows and weights. Now $2T/W_0<237$ and
+$20T\sqrt x/W_0<3\cdot10^{-6}$. Substitution still gives
+$|G_{ef}|^2\le(2B/W_0+0.04)x$ for equal parities and $e<f$.
+Thus $K/R-1<0.26 B_*Tx<0.018$. In \eqref{eq:master} take
+$H=24$ and $J_*=25.67$. The left side exceeds
+$25.67-(84-25.67)0.018>24.62$, whereas the right side is below
+$24.000001$.

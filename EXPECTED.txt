@@ -1,0 +1,18 @@
+dimension Kmax Jmin Rmax slack (floor in millionths) 1 8100000000 119/4 1053/6250 11523079
+dimension Kmax Jmin Rmax slack (floor in millionths) 2 14964000000 12347/510 826761/2500000 1326506
+dimension Kmax Jmin Rmax slack (floor in millionths) 3 7372000000 2799601/134044 1126073/6250000 401312
+dimension Kmax Jmin Rmax slack (floor in millionths) 4 3813024600 477687/22243 29493745281/250000000000 2228671
+Bernstein leaves 1987
+terms rank base projection total mass (ceilings in trillionths) 2 0 -862044853053 0 -862044853053 1080610182019
+terms rank base projection total mass (ceilings in trillionths) 3 1 -636815788096 68257302865 -568558485231 1924139419908
+terms rank base projection total mass (ceilings in trillionths) 4 2 -611657047133 421349198236 -190307848897 2520518027522
+terms rank base projection total mass (ceilings in trillionths) 5 2 -472214598200 246763509748 -225451088452 4540487132341
+terms rank base projection total mass (ceilings in trillionths) 6 2 -367548535678 81770269366 -285778266313 7816044367033
+terms rank base projection total mass (ceilings in trillionths) 7 3 -251129157434 197570467668 -53558689766 15067768053387
+terms rank base projection total mass (ceilings in trillionths) 8 3 -145237025629 74228597147 -71008428483 30885919450049
+eight terms, rank four 131285267864 113627783222
+terms rank base projection total mass (ceilings in trillionths) 9 3 -42374511989 37397108025 -4977403964 126805905103805
+nine terms, rank four 40247000089 35465993464 33951819604 32778728100
+nine terms, rank 5 prefix, layers, total 9327164262 4136832751 7367574765 16425994875 37257566651
+nine terms, rank 6 prefix, layers, total 9327164262 1041980843 1983324208 4605404776 8516211307 25474085394
+PASS | Paper 2 finite inequalities

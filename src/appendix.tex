@@ -1,0 +1,252 @@
+\input{layout}
+\newcommand{\volume}{TECHNICAL APPENDIX}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ct}{\operatorname{CT}}
+\hypersetup{pdftitle={A finite certificate for nine-term modular relations},pdfauthor={Musa Hyder},pdfsubject={ORCID 0009-0005-4038-0305},pdfcreator={},pdfproducer={}}
+\begin{document}
+\heading{A finite certificate for nine-term modular relations}
+\noindent\textbf{Musa Hyder}\quad Independent Researcher, Hyderabad, India\\
+{\small\href{mailto:musahyder7@gmail.com}{musahyder7@gmail.com}\qquad\href{https://orcid.org/0009-0005-4038-0305}{ORCID 0009-0005-4038-0305}}\par\medskip
+This appendix accompanies \emph{Mahler measure bounds from sparse
+modular relations}. It completes the proof of the binary screening
+lemma and gives a reproducible specification of all finite tests.
+The only data to transcribe are 41 integers. A copy is embedded in
+\texttt{verify.py}. There are no floating-point decisions.
+
+\section{A pointwise majorant}
+Let $T_j(\cos\theta)=\cos(j\theta)$ and set
+\[
+ Q(u)=10^{-9}\sum_{j=0}^{40}C_jT_j(2u-1),
+ \qquad b(u)=\max\{|81u/4-1|,1/200\}.
+\]
+Here are the coefficients in ascending index order, read across rows.
+\begin{center}\small
+\begin{tabular}{r|rrrr}
+$j$&$C_j$&$C_{j+1}$&$C_{j+2}$&$C_{j+3}$\\\midrule
+\input{coefficients}
+\end{tabular}
+\end{center}
+We verify $Q(u)>\log b(u)$ throughout $[0,1]$. Write
+$10^9Q(u)=\sum P_j u^j$ by the Chebyshev recurrence. Its Bernstein
+coefficients of degree 40, before division by $10^9$, are
+$\sum_{k\le j}\binom jkP_k/\binom{40}k$. This follows by inserting
+$(u+(1-u))^{40-k}$ in each monomial. The minimum control value is
+a lower bound because the basis functions are nonnegative with sum one.
+On a subinterval, $b$ is at most its larger endpoint value.
+If the minimum does not strictly exceed the logarithm upper bound
+after rescaling, subdivide at the midpoint by the de Casteljau rule.
+Successive adjacent averages give the new control values along the two
+edges of the resulting triangle. The checker uses adjacent sums and
+a common additional denominator $2^{40}$.
+
+For $b=2^k y$ with $1\le y<2$, put $z=(y-1)/(y+1)$. In
+$2\sum_{i=1,3,\ldots,13}z^i/i$ the missing tail for $\log y$ lies
+between zero and $2z^{15}/(15(1-z^2))$. The same bounds at $z=1/3$
+give $0.693147<\log2<0.693148$. Use the lower endpoint for $k<0$
+and the upper for $k\ge0$ when bounding $k\log2$ from above.
+With these enclosures the cover has 1,987 leaves. The depth limit is
+a failure condition, never an acceptance condition.
+
+\section{Exact signed Fourier coefficients}
+For $s$ distinct positions let $c(h)$ denote the coefficient at
+frequency $2h$ of
+$\mathbb E_\varepsilon Q(|\sum_{i=1}^s\varepsilon_iZ_i|^2/81)$
+on the unit torus. For balanced $h$ put $v_i=|h_i|$ and $b=\sum v_i$.
+The monomial $u^j$ contributes zero for $j<b$ and otherwise
+\begin{equation}\label{eq:coeff}
+ \frac{(j!)^2}{81^j}[t^{j-b}]
+      \prod_{i=1}^s\left(\sum_{\ell\ge0}
+        \frac{t^\ell}{\ell!(\ell+2v_i)!}\right).
+\end{equation}
+Indeed the two multiplicities at $i$ must differ by $2h_i$ and
+have the same parity. Their common remainders sum to $j-b$ since
+$h$ is balanced. The two multinomial coefficients give the factorials.
+The common denominator after multiplication by the coefficients
+of $Q$ is $10^9\,81^{40}$.
+
+The routine \texttt{moments} stores the coefficient of $t^n$ in the
+product times $n!(n+2b)!$. Removing the first slot of size $v_1$
+gives the convolution factors
+$\binom n\ell\binom{n+2b}{\ell+2v_1}$.
+The exact divisions in \texttt{coefficient} recover \eqref{eq:coeff}.
+For each $j=1,\ldots,20$ enumerate two partitions of $j$ for the
+positive and negative coordinates of $h$. Keep pairs fitting in $s$
+slots and pad with zeros. A signed list of multiplicities $n_a$ has
+$s!/\prod_a n_a!$ distinct permutations. This counts both $h$ and
+$-h$, with no duplication when the two partitions agree.
+
+Use these permutation counts for $\sum|c(h)|$ \emph{before} combining
+multiples. For the constant term a different count is needed.
+For each distinct sorted absolute list $v$, add its coefficient
+\emph{once} to the primitive list $v/\gcd(v)$. This works because
+every signed primitive balanced direction with that absolute list
+has exactly one multiple at each admissible scale, with coefficient
+independent of its signs. Delete the list $(1,1,0,\ldots,0)$ after
+grouping. Its only balanced signings require a repeated position.
+Any primitive list of length 40 in the $\ell^1$ norm has negative
+coefficient since only the leading monomial contributes. For $s=9$
+there are 36,553 remaining primitive absolute lists including
+nonpositive entries, and every positive entry has squared norm at
+most 176.
+
+\section{Projection and residue bounds}
+Let $\Lambda$ be the saturated lattice spanned rationally by the
+resonant directions with positive grouped coefficients. In particular,
+its rational span contains no difference of two distinct coordinate
+unit vectors. For a list $w$ of $k$ weakly decreasing absolute values, let
+$D(w)$ be the largest of zero and the positive grouped coefficients
+of profiles containing $w$ as a submultiset. Put $D(0)=0$.
+If the rank is at most $k$, choose $k$ coordinates on which projection
+is injective by choosing independent rows of a column basis and
+extending the selection. Each signed ordered projected vector has
+at most one lift, and a nonzero vector has nonzero projection.
+Thus the bound on $S^+$ is
+\[
+             \sum_{w\ne0}D(w)\frac{k!}{\prod n_a(w)!}
+                                 2^{\#\{i:w_i>0\}} .
+\]
+At $k=0$ the sum is empty. The numerical bounds below round
+\emph{upwards} at six decimal places. The mass column gives strict
+integer upper bounds. The combined column is rounded only after
+adding the exact costs.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$s$&$k$&$c(0)$&projection&combined&mass\\\midrule
+2&0&$-0.862044$&0&$-0.862044$&31\\
+3&1&$-0.636815$&0.068258&$-0.568558$&31\\
+4&2&$-0.611657$&0.421350&$-0.190307$&31\\
+5&2&$-0.472214$&0.246764&$-0.225451$&31\\
+6&2&$-0.367548$&0.081771&$-0.285778$&31\\
+7&3&$-0.251129$&0.197571&$-0.053558$&31\\
+8&3&$-0.145237$&0.074229&$-0.071008$&31\\
+9&3&$-0.042374$&0.037398&$-0.004977$&127\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Rank four}
+Project onto four coordinates whose minor has maximum absolute
+value $M$. The image has index $M$ in $\Z^4$. For $j=1,\ldots,4$
+let $b_j>0$ generate the possible $j$th coordinates with all
+previous coordinates zero. Vectors realizing the four generators
+form a basis by successive elimination. Hence $\prod b_j=M$.
+Given any prefix the next coordinate is in one residue class
+modulo $b_j$ by subtraction.
+
+Begin with the projection envelope at $k=4$. Select steps to constrain
+and process the selected coordinates from last to first. On a line
+with other coordinates fixed and values $a(i)$, replace the line by
+\[
+ \max_{b\in I}\ \max_{0\le j<b}
+        \sum_{\substack{-19\le i\le19\\i\equiv j\bmod b}}a(i).
+\]
+Here $I$ contains the selected step or its truncation at 39, since
+a larger step selects at most one entry. The box follows from balance
+and positive length at most 38. All earlier coordinates are fixed
+during each replacement. Later unconstrained coordinates may also
+be fixed because this can only restrict the classes. After the
+selected steps sum all remaining lines without constraints.
+At every stage the bound is invariant under signed permutations
+of the remaining coordinates. The zero prefix must now be included,
+even though the initial zero vector had cost zero.
+
+For eight terms and $M>2$, one step is at least three or there are
+two steps of size two. For nine terms and $M>6$, one step is at least
+seven, or at least two steps exceed one. In the latter case either
+one of those two is at least three, or at least three steps equal two.
+The following upper bounds are in units of $10^{-12}$, rounded up.
+Intervals in the table are inclusive and listed in processing order.
+\begin{center}\small
+\begin{tabular}{rlr}
+\toprule
+$s$&step ranges&cost ceiling\\\midrule
+8&$[3,39]$&131285267864\\
+8&$2,2$&113627783222\\
+9&$[7,39]$&40247000089\\
+9&$[2,6],[3,6]$&35465993464\\
+9&$[3,6],[2,6]$&33951819604\\
+9&$[2,6],[2,6],[2,6]$&32778728100\\\bottomrule
+\end{tabular}
+\end{center}
+These bounds apply to all vectors on each selected progression,
+including nonprimitive projected vectors.
+
+\section{Large determinants in ranks five and six}
+Here $s=9$. Choose a shortest nonzero vector, then successively
+choose shortest nonzero projections orthogonally off the previous
+span and lift them to basis vectors. Each shortest projection is
+primitive in its image lattice and extends to a basis. Thus the
+prefixes are saturated and the next projected group is a lattice.
+Write $d_i$ for the squared projected lengths, $D_j=\prod_{i=1}^j d_i$
+for the prefix Gram determinant. At each step at least one positive
+direction projects nontrivially because these directions span the
+space. Hence $d_i\le176$. In particular $D_j\ge D_r/176^{r-j}$.
+
+Use the two-coordinate bound above on the first two basis dimensions.
+For $j\ge3$, let $N_j(q)$ count vectors of squared norm at most $q$
+whose last nonzero basis coefficient is at $j$. If the layer is
+nonempty, all $d_i\le q$ for $i\le j$, since projection of such a
+vector is nonzero at every one of these steps. Thus $q^j\ge D_j$.
+The last coefficient has at most $2\sqrt{q/d_j}$ choices including
+both signs. With all later coefficients fixed, Gram--Schmidt
+restricts the $i$th coefficient to an interval of length
+$2\sqrt{q/d_i}$ or less. It contains at most
+$1+2\sqrt{q/d_i}\le3\sqrt{q/d_i}$ integers.
+With $B_j$ any lower bound for $D_j$ we obtain
+\[
+ N_j(q)\le
+ \begin{cases}
+ 0 & q^j<B_j,\\
+ \left\lfloor2\cdot3^{j-1}\sqrt{q^j/B_j}\right\rfloor& q^j\ge B_j .
+ \end{cases}
+\]
+Use $B_j=B_r/176^{r-j}$ with $B_5=9\cdot50000^2/224$ at rank five
+and $B_6=4000000^2/84$ at rank six. These are separate choices
+according to the final rank.
+
+Let $R(q)$ be the largest of zero and the positive grouped coefficients
+of squared norm at least $q$. Then $R(178)=0$. The squared norms are
+even by balance and at least four by the unit-difference exclusion.
+For each $j\ge3$ the cost is at most
+\[
+                  \sum_{q=4,6,\ldots,176}
+                      (R(q)-R(q+2))N_j(q).
+\]
+Indeed a vector of squared norm $w$ is counted with weight $R(w)$
+by telescoping. Counting additional imprimitive vectors is harmless.
+Integer square roots and exact rational prices give the following
+ceilings in trillionths, with the total rounded once.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+part&rank five&rank six\\\midrule
+first two&9327164262&9327164262\\
+third&4136832751&1041980843\\
+fourth&7367574765&1983324208\\
+fifth&16425994875&4605404776\\
+sixth&---&8516211307\\\midrule
+total&37257566651&25474085394\\\bottomrule
+\end{tabular}
+\end{center}
+Together with the base and the bound $8102\cdot10^{-12}+127\cdot
+9\cdot10^{-6}<0.0012$, these are the remaining numerical claims
+of the screening lemma.
+
+\section{Reproduction and scope}
+Run \texttt{python3 -B verify.py} with Python 3.10 or later from
+the extracted directory. The program requires no external packages.
+It stops on any failed assertion or if assertions are disabled.
+Compare the output byte for byte with \texttt{EXPECTED.txt}.
+The integers in \texttt{coefficients.tex} are the array \texttt{C}.
+The functions \texttt{cover}, \texttt{moments}, \texttt{envelope},
+\texttt{cut} and \texttt{count} implement respectively the majorant,
+the series product, injective projection, progression and layer
+bounds. The routine \texttt{constants} checks the numerical inequalities
+used in the four determinant margins and in the main estimates.
+
+The sole nontrivial data input is the displayed polynomial. The
+program neither reads a lattice inventory nor launches the older
+geometric searches. The rank in this proof refers only to the span
+of positive grouped resonances. The argument uses no exclusions
+from a search involving the span of all short resonances.
+\end{document}
