@@ -1,8 +1,12 @@
 # Mahler measure bounds from sparse modular relations
 
-**Musa Hyder** · [musahyder7@gmail.com](mailto:musahyder7@gmail.com) · Independent Researcher, Hyderabad, India · [ORCID 0009-0005-4038-0305](https://orcid.org/0009-0005-4038-0305)
+**Musa Hyder** · [musahyder7@gmail.com](mailto:musahyder7@gmail.com) · [ORCID 0009-0005-4038-0305](https://orcid.org/0009-0005-4038-0305)
 
-Read [the manuscript](paper2.pdf) together with [the technical appendix](appendix.pdf). Musa Hyder used ChatGPT and Gemini for proof exploration and critical review. ChatGPT also assisted with drafting and verification code. Verification is internal. Independent peer review and priority remain open.
+Musa Hyder is an independent mathematics researcher based in Hyderabad, India. He studies Mahler measure and sparse polynomials, with a particular emphasis on making computational proofs easy for others to check.
+
+**AI assistance.** ChatGPT and Gemini assisted with proof development, critical review and manuscript preparation, and ChatGPT helped write the verification code.
+
+Read [the manuscript](paper2.pdf) together with [the technical appendix](appendix.pdf). Verification is internal. Independent peer review and priority remain open.
 
 ## Results and reading order
 
